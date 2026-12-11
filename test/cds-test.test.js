@@ -97,6 +97,16 @@ describe('cds_test', ()=>{
       expect (body) .to.equal ('Basic ' + btoa('bob:'))
     })
 
+    it('should support static cds.test.defaults', async ()=> {
+      const { GET } = test
+      expect (cds_test.defaults) .to.equal (test.defaults)
+      cds_test.defaults.auth = { username: 'static' }
+      try {
+        const { body } = await GET('/echo-auth')
+        expect (body) .to.equal ('Basic ' + btoa('static:'))
+      } finally { delete cds_test.defaults.auth }
+    })
+
     it('should support axios validateStatus', async ()=> {
       const { GET } = test
       await GET('/foo').catch(err => { expect(err.response.status).to.equal(404) })
@@ -220,7 +230,7 @@ describe('cds_test', ()=>{
   })
 
   it('should error when server not started', async () =>{
-    const { GET, expect } = cds_test
+    const { GET } = new cds_test.Test
     await expect(GET `/foo`).to.be.rejectedWith(/not.*started.*cds\.test/is)
   })
 
