@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Added
 
 - `expect(...).rejects` and `.resolves` now work with thenables, not just native `Promise` instances.
+- HTTP responses returned by `GET`, `POST`, etc. provide `body` as an alias for `data`, for example, `const { body } = await GET(...)`, which avoids `data.data` for HCQL responses.
 
 ### Fixed
 

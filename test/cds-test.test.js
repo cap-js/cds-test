@@ -81,6 +81,16 @@ describe('cds_test', ()=>{
       expect (DEL).to.exist
     })
 
+    it('should support response.body as alias for response.data', async ()=> {
+      const { GET } = test
+      const res = await GET `/odata/v4/catalog/Books`
+      expect (res.body) .to.equal (res.data)
+      const { body } = res
+      expect (body.value) .to.be.an ('array')
+      const err = await GET('/foo').catch(e => e)
+      expect (err.response.body) .to.equal (err.response.data)
+    })
+
     it('should support axios validateStatus', async ()=> {
       const { GET } = test
       await GET('/foo').catch(err => { expect(err.response.status).to.equal(404) })
