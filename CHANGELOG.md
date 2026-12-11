@@ -11,12 +11,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 ### Added
 
 - `expect(...).rejects` and `.resolves` now work with thenables, not just native `Promise` instances.
+- HTTP responses returned by `GET`, `POST`, etc. provide `body` as an alias for `data`, for example, `const { body } = await GET(...)`, which avoids `data.data` for HCQL responses.
 
 ### Fixed
 
+- `chai.d.ts` now provides lifecycle hooks and awaitable `.rejects` / `.resolves` assertion chains for test code completion and type checking.
 - Starting a test server no longer fails when DK CLI flags are present in the environment.
 - `expect(...).to.be.fulfilled` / `.rejected` are now properly awaitable.
 - Accessing optional test dependencies no longer throws if they are not installed.
+- `auth` options without `password` no longer send `undefined` as password.
+- `cds.test.log()` now clears captured output before each test, as documented, so output logged in `beforeAll` hooks no longer leaks into the first test.
 
 ## [1.0.2] - 2026-08-04
 

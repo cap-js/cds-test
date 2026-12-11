@@ -81,6 +81,22 @@ describe('cds_test', ()=>{
       expect (DEL).to.exist
     })
 
+    it('should support response.body as alias for response.data', async ()=> {
+      const { GET } = test
+      const res = await GET `/odata/v4/catalog/Books`
+      expect (res.body) .to.equal (res.data)
+      const { body } = res
+      expect (body.value) .to.be.an ('array')
+      const err = await GET('/foo').catch(e => e)
+      expect (err.response.body) .to.equal (err.response.data)
+    })
+
+    it('should send an empty password if omitted', async ()=> {
+      const { GET } = test
+      const { body } = await GET('/echo-auth', { auth: { username: 'bob' } })
+      expect (body) .to.equal ('Basic ' + btoa('bob:'))
+    })
+
     it('should support axios validateStatus', async ()=> {
       const { GET } = test
       await GET('/foo').catch(err => { expect(err.response.status).to.equal(404) })
@@ -133,6 +149,7 @@ describe('cds_test', ()=>{
   describe ('logs', ()=> {
 
     let log = test.log()
+    beforeAll (()=> console.log('setup')) // eslint-disable-line no-console
 
     it('should support capturing logs', ()=> {
       expect (log.output).to.exist

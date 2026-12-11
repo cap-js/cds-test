@@ -5,6 +5,7 @@ const express = require('express')
 cds.on('bootstrap', app => {
   app.get('/ok', (_, res) => res.status(200).send('ok'))
   app.get('/redirect', (_, res) => res.redirect('/ok'))
+  app.get('/echo-auth', (req, res) => res.status(200).send(req.headers.authorization))
 
   // Echoes the raw request body back as application/octet-stream.
   app.post('/echo-binary',
