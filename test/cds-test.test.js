@@ -133,6 +133,7 @@ describe('cds_test', ()=>{
   describe ('logs', ()=> {
 
     let log = test.log()
+    beforeAll (()=> console.log('setup')) // eslint-disable-line no-console
 
     it('should support capturing logs', ()=> {
       expect (log.output).to.exist
