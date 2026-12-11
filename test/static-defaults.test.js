@@ -8,7 +8,7 @@ describe('static cds.test.defaults', ()=>{
   const { GET, defaults, expect } = cds_test (__dirname+'/app')
 
   it('should apply defaults set before cds.test() was called', async ()=> {
-    expect (cds_test.defaults) .to.equal (defaults)
+    expect (defaults.auth) .to.deep.equal ({ username: 'static' })
     const { body } = await GET('/echo-auth')
     expect (body) .to.equal ('Basic ' + btoa('static:'))
   })

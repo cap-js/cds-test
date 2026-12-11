@@ -19,7 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - `expect(...).to.be.fulfilled` / `.rejected` are now properly awaitable.
 - Accessing optional test dependencies no longer throws if they are not installed.
 - `auth` options without `password` no longer send `undefined` as password.
-- `cds.test.defaults`, as in `const { defaults } = cds.test`, now applies to the started test server, whether set before or after calling `cds.test()`.
+- `cds.test.defaults`, as in `const { defaults } = cds.test`, now provide the base defaults for test clients, so settings made before calling `cds.test()` apply to its requests.
 - `cds.test.log()` now clears captured output before each test, as documented, so output logged in `beforeAll` hooks no longer leaks into the first test.
 
 ## [1.0.2] - 2026-08-04
