@@ -4,68 +4,78 @@ declare global {
   function describe(name: string, fn: () => void): void;
   function it(name: string, fn: () => void | Promise<void>): void;
   function test(name: string, fn: () => void | Promise<void>): void;
+  function beforeAll(fn: () => unknown, timeout?: number): void;
+  function afterAll(fn: () => unknown, timeout?: number): void;
+  function beforeEach(fn: () => unknown, timeout?: number): void;
+  function afterEach(fn: () => unknown, timeout?: number): void;
 }
 
 interface ChaiAssertion {
   // Language chains
-  to: ChaiAssertion;
-  be: ChaiAssertion;
-  been: ChaiAssertion;
-  is: ChaiAssertion;
-  that: ChaiAssertion;
-  which: ChaiAssertion;
-  and: ChaiAssertion;
-  has: ChaiAssertion;
-  have: ChaiAssertion;
-  with: ChaiAssertion;
-  at: ChaiAssertion;
-  of: ChaiAssertion;
-  same: ChaiAssertion;
-  but: ChaiAssertion;
-  does: ChaiAssertion;
-  still: ChaiAssertion;
-  also: ChaiAssertion;
+  to: this;
+  be: this;
+  been: this;
+  is: this;
+  that: this;
+  which: this;
+  and: this;
+  has: this;
+  have: this;
+  with: this;
+  at: this;
+  of: this;
+  same: this;
+  but: this;
+  does: this;
+  still: this;
+  also: this;
 
   // Modifiers
-  not: ChaiAssertion;
-  deep: ChaiAssertion;
-  nested: ChaiAssertion;
-  own: ChaiAssertion;
-  ordered: ChaiAssertion;
-  any: ChaiAssertion;
-  all: ChaiAssertion;
+  not: this;
+  deep: this;
+  nested: this;
+  own: this;
+  ordered: this;
+  any: this;
+  all: this;
+
+  // Promise assertions (Vitest)
+  readonly rejects: AsyncChaiAssertion;
+  readonly resolves: AsyncChaiAssertion;
 
   // Value & Type Assertions
-  a(type: string, message?: string): ChaiAssertion;
-  an(type: string, message?: string): ChaiAssertion;
-  equal(value: any, message?: string): ChaiAssertion;
-  eql(value: any, message?: string): ChaiAssertion;
-  above(value: number, message?: string): ChaiAssertion;
-  below(value: number, message?: string): ChaiAssertion;
-  least(value: number, message?: string): ChaiAssertion;
-  most(value: number, message?: string): ChaiAssertion;
-  within(start: number, finish: number, message?: string): ChaiAssertion;
-  instanceof(constructor: any, message?: string): ChaiAssertion;
-  property(name: string, value?: any, message?: string): ChaiAssertion;
-  ownProperty(name: string, message?: string): ChaiAssertion;
-  lengthOf(value: number, message?: string): ChaiAssertion;
-  match(regex: RegExp, message?: string): ChaiAssertion;
-  string(str: string, message?: string): ChaiAssertion;
-  keys(...keys: string[] | [string[]] | [object]): ChaiAssertion;
-  throw(error?: any, errMsgMatcher?: string | RegExp, message?: string): ChaiAssertion;
-  include(value: any, message?: string): ChaiAssertion;
-  contain(value: any, message?: string): ChaiAssertion;
+  a(type: string, message?: string): this;
+  an(type: string, message?: string): this;
+  equal(value: any, message?: string): this;
+  eql(value: any, message?: string): this;
+  above(value: number, message?: string): this;
+  below(value: number, message?: string): this;
+  least(value: number, message?: string): this;
+  most(value: number, message?: string): this;
+  within(start: number, finish: number, message?: string): this;
+  instanceof(constructor: any, message?: string): this;
+  property(name: string, value?: any, message?: string): this;
+  ownProperty(name: string, value?: any, message?: string): this;
+  lengthOf(value: number, message?: string): this;
+  match(regex: RegExp, message?: string): this;
+  string(str: string, message?: string): this;
+  keys(...keys: string[] | [string[]] | [object]): this;
+  throw(error?: any, errMsgMatcher?: string | RegExp, message?: string): this;
+  include(value: any, message?: string): this;
+  contain(value: any, message?: string): this;
 
   // Property Getters (no parentheses needed)
-  readonly ok: ChaiAssertion;
-  readonly true: ChaiAssertion;
-  readonly false: ChaiAssertion;
-  readonly null: ChaiAssertion;
-  readonly undefined: ChaiAssertion;
-  readonly NaN: ChaiAssertion;
-  readonly exist: ChaiAssertion;
-  readonly empty: ChaiAssertion;
-  readonly arguments: ChaiAssertion;
+  readonly ok: this;
+  readonly true: this;
+  readonly false: this;
+  readonly null: this;
+  readonly undefined: this;
+  readonly NaN: this;
+  readonly exist: this;
+  readonly empty: this;
+  readonly arguments: this;
 }
+
+interface AsyncChaiAssertion extends ChaiAssertion, PromiseLike<void> {}
 
 export default ChaiAssertion
