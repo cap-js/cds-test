@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - Starting a test server no longer fails when DK CLI flags are present in the environment.
 - `expect(...).to.be.fulfilled` / `.rejected` are now properly awaitable.
 - Accessing optional test dependencies no longer throws if they are not installed.
+- `auth` options without `password` no longer send `undefined` as password.
 - `cds.test.log()` now clears captured output before each test, as documented, so output logged in `beforeAll` hooks no longer leaks into the first test.
 
 ## [1.0.2] - 2026-08-04
