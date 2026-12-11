@@ -20,6 +20,7 @@
   "files": [
     "bin/",
     "lib/",
+    "chai.d.ts",
     "index.js"
   ],
   "engines": {
