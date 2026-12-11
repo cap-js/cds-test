@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ### Fixed
 
+- `chai.d.ts` now provides lifecycle hooks and awaitable `.rejects` / `.resolves` assertion chains for test code completion and type checking.
 - Starting a test server no longer fails when DK CLI flags are present in the environment.
 - `expect(...).to.be.fulfilled` / `.rejected` are now properly awaitable.
 - Accessing optional test dependencies no longer throws if they are not installed.
